@@ -5,22 +5,25 @@ def safeExtGet(prop, fallback) {
 buildscript {
     repositories {
         mavenCentral()
+        google()
     }
 
     dependencies {
-        classpath('com.android.tools.build:gradle')
+        classpath "com.android.tools.build:gradle:8.3.2"
     }
 }
 
-apply plugin: 'com.android.library'
+apply plugin: "com.android.library"
 
 android {
-    compileSdkVersion safeExtGet('compileSdkVersion', 28)
-    buildToolsVersion safeExtGet('buildToolsVersion', '28.0.0')
+    namespace "com.wowmaking.rnunity"
+    compileSdkVersion safeExtGet("compileSdkVersion", 34)
+    compileSdk safeExtGet("compileSdk", 34)
+    buildToolsVersion safeExtGet("buildToolsVersion", "34.0.0")
 
     defaultConfig {
-        minSdkVersion safeExtGet('minSdkVersion', 19)
-        targetSdkVersion safeExtGet('targetSdkVersion', 28)
+        minSdkVersion safeExtGet("minSdkVersion", 21)
+        targetSdkVersion safeExtGet("targetSdkVersion", 34)
         versionCode 10
         versionName "1.0.0"
     }
@@ -31,12 +34,13 @@ android {
 
 repositories {
     mavenCentral()
+    google()
 }
 
 dependencies {
-    implementation 'com.facebook.react:react-native:+'
+    implementation "com.facebook.react:react-native"
 
-    implementation project(':unityLibrary')
-    implementation files("${project(':unityLibrary').projectDir}/libs/unity-classes.jar")
+    implementation project(":unityLibrary")
+    implementation files("${project(":unityLibrary").projectDir}/libs/unity-classes.jar")
 }
   
