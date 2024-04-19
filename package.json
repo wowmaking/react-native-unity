@@ -10,7 +10,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wowmaking/react-native-unity.git"
+    "url": "https://github.com/Impirica/react-native-unity.git"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
