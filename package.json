@@ -1,16 +1,22 @@
 {
   "name": "@wowmaking/react-native-unity",
-  "version": "1.0.0-rc.3",
-  "description": "React Native package to use Unity as library with RN app",
+  "version": "1.1.0",
+  "description": "React Native package to use Unity as library with RN app - Modernized with Swift and Kotlin",
   "keywords": [
     "react-native",
-    "unity"
+    "unity",
+    "swift",
+    "kotlin",
+    "unity-bridge"
   ],
   "author": "Wowmaking",
+  "contributors": [
+    "Impirica (Modernization to Swift/Kotlin)"
+  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/wowmaking/react-native-unity.git"
+    "url": "https://github.com/Impirica/react-native-unity.git"
   },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -23,12 +29,15 @@
     "event-target-shim": "^5.0.1"
   },
   "peerDependencies": {
-    "react-native": "*"
+    "react-native": ">=0.76.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.35",
     "react": "^18.2.0",
-    "react-native": "^0.71.4",
+    "react-native": "^0.76.0",
     "typescript": "^5.0.4"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

@@ -1,30 +1,45 @@
 buildscript {
+    ext.kotlin_version = '1.9.24'
+
     repositories {
         mavenCentral()
         google()
     }
 
     dependencies {
-        classpath "com.android.tools.build:gradle:${rootProject.ext.gradlePluginVersion}"
+        classpath "com.android.tools.build:gradle:8.5.2"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
     }
 }
 
-apply plugin: 'com.android.library'
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.android'
+}
 
 android {
     namespace "com.wowmaking.rnunity"
 
-    ndkVersion rootProject.ext.ndkVersion
-    compileSdk rootProject.ext.compileSdk
-    compileSdkVersion rootProject.ext.compileSdkVersion
+    ndkVersion rootProject.hasProperty('ndkVersion') ? rootProject.ext.ndkVersion : "26.1.10909125"
+    compileSdk rootProject.hasProperty('compileSdk') ? rootProject.ext.compileSdk : 34
 
     defaultConfig {
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 10
-        versionName "1.0.0"
+        minSdk rootProject.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 29  // Android 10
+        targetSdk rootProject.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 34
+        versionCode 11
+        versionName "1.1.0"
     }
-    lintOptions {
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+
+    lint {
         abortOnError false
         disable 'InvalidPackage'
         checkReleaseBuilds false
@@ -33,12 +48,15 @@ android {
 
 repositories {
     mavenCentral()
+    google()
 }
 
 dependencies {
-    implementation 'com.facebook.react:react-native:+'
+    implementation 'com.facebook.react:react-android'
+
+    // Kotlin
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
 
     implementation project(':unityLibrary')
     implementation files("${project(':unityLibrary').projectDir}/libs/unity-classes.jar")
 }
-  
